@@ -1,0 +1,89 @@
+/* app/app.css */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Golos Text", ui-sans-serif, system-ui, sans-serif;
+
+  --color-coal-950: #0d0c0b;
+  --color-coal-900: #141311;
+  --color-coal-800: #1c1a17;
+  --color-coal-700: #27241f;
+  --color-line: #38332c;
+
+  --color-bone-100: #f2ede4;
+  --color-bone-300: #cbc4b8;
+  --color-bone-500: #9b9285;
+
+  --color-ember-300: #ffc95e;
+  --color-ember-400: #f2b134;
+  --color-ember-500: #d9951a;
+
+  --color-weapon: #f0743c;
+  --color-vitality: #9ccc55;
+  --color-spirit: #a98bf5;
+
+  --color-buff: #4ade80;
+  --color-nerf: #f4604f;
+  --color-change: #7aa2f7;
+  --color-new: #22d3ee;
+
+  --radius-chip: 0.25rem;
+  --radius-card: 0.625rem;
+  --radius-panel: 1rem;
+
+  --container-page: 72rem;
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-page px-4 sm:px-6;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-coal-950);
+    background-image: radial-gradient(
+      48rem 20rem at 50% -6rem,
+      color-mix(in oklab, var(--color-ember-400) 8%, transparent),
+      transparent
+    );
+    background-repeat: no-repeat;
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-ember-400) 40%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember-400);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

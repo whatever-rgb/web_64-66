@@ -1,0 +1,12 @@
+node_modules
+build
+.react-router
+.git
+.github
+.gitignore
+.dockerignore
+.env
+.DS_Store
+*.md
+db/*.db
+Dockerfile
