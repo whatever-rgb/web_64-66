@@ -1,4 +1,3 @@
-﻿// app/routes/builds.tsx
 import { useState } from 'react'
 import type { Route } from './+types/builds'
 import { BuildCard } from '~/components/BuildCard'
@@ -20,8 +19,6 @@ export function meta(_: Route.MetaArgs) {
 }
 
 type CatalogStatus = 'published' | 'outdated'
-
-// Черновики в каталоге не показываем.
 const catalogBuilds = builds.filter(b => b.status !== 'draft')
 
 const catalogHeroes = heroes.filter(h =>

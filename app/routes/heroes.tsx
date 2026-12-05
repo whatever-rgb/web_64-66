@@ -1,4 +1,3 @@
-// app/routes/heroes.tsx
 import { useState } from 'react'
 import type { Route } from './+types/heroes'
 import { HeroCard } from '~/components/HeroCard'
@@ -12,15 +11,12 @@ export function meta(_: Route.MetaArgs) {
 		{
 			name: 'description',
 			content:
-				'Каталог героев Deadlock с фильтром по роли и поиском. Демо-данные.',
+				'Каталог героев Deadlock с фильтром по роли и поиском..',
 		},
 	]
 }
 
 const versionsById = new Map(gameVersions.map(v => [v.id, v]))
-const latestVersion = gameVersions.reduce((a, b) =>
-	b.released_at > a.released_at ? b : a,
-)
 const roles = [...new Set(heroes.map(h => h.role))]
 
 function FilterChip({
@@ -61,7 +57,6 @@ export default function Heroes() {
 	return (
 		<div className='page space-y-6 py-10'>
 			<header className='space-y-2'>
-				<p className='text-sm text-ember-300'>Демо-данные</p>
 				<h1 className='font-display text-3xl text-bone-100'>Герои</h1>
 			</header>
 
@@ -110,11 +105,7 @@ export default function Heroes() {
 						if (!version) return null
 						return (
 							<li key={hero.id}>
-								<HeroCard
-									hero={hero}
-									version={version}
-									isOutdated={version.id !== latestVersion.id}
-								/>
+								<HeroCard hero={hero} version={version} />
 							</li>
 						)
 					})}

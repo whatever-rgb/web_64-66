@@ -1,4 +1,3 @@
-// app/routes/items.tsx
 import { useState } from 'react'
 import type { Route } from './+types/items'
 import { ItemCard } from '~/components/ItemCard'
@@ -13,7 +12,7 @@ export function meta(_: Route.MetaArgs) {
 		{
 			name: 'description',
 			content:
-				'Каталог предметов Deadlock: фильтры по категории и ярусу, поиск. Демо-данные.',
+				'Каталог предметов Deadlock: фильтры по категории и ярусу, поиск..',
 		},
 	]
 }
@@ -41,7 +40,7 @@ const categories: { id: ItemCategory; label: string; active: string }[] = [
 	},
 ]
 
-const costs: ItemCost[] = [800, 1600, 3200, 6400]
+const costs: ItemCost[] = [800, 1600, 3200, 6400, 9999]
 
 const activeDefault = 'border-ember-400 bg-ember-400/10 text-bone-100'
 
@@ -84,7 +83,6 @@ export default function Items() {
 	return (
 		<div className='page space-y-6 py-10'>
 			<header className='space-y-2'>
-				<p className='text-sm text-ember-300'>Демо-данные</p>
 				<h1 className='font-display text-3xl text-bone-100'>Предметы</h1>
 			</header>
 
@@ -129,13 +127,13 @@ export default function Items() {
 					role='group'
 					aria-label='Фильтр по ярусу'
 				>
-					<span className='mr-1 text-sm text-bone-500'>Ярус (стоимость):</span>
+					<span className='mr-1 text-sm text-bone-500'>Ярус / режим:</span>
 					<FilterChip active={cost === ''} onClick={() => setCost('')}>
 						Все
 					</FilterChip>
 					{costs.map(c => (
 						<FilterChip key={c} active={cost === c} onClick={() => setCost(c)}>
-							{c}
+							{c === 9999 ? 'Легендарные · Street Brawl' : c}
 						</FilterChip>
 					))}
 				</div>

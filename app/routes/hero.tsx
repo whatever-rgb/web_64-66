@@ -1,13 +1,12 @@
-// app/routes/hero.tsx
 import { useState } from 'react'
+import { abilityImage, heroRender } from '~/assets'
 import type { Route } from './+types/hero'
 import { BuildCard } from '~/components/BuildCard'
 import { ChangeRow } from '~/components/ChangeRow'
-import { VersionBadge } from '~/components/VersionBadge'
 import { Button } from '~/components/ui/Button'
 import { abilities, getHeroBySlug } from '~/data/heroes'
 import { averageRating, buildReviews, builds } from '~/data/builds'
-import { gameVersions, getVersion, updateChanges } from '~/data/updates'
+import { getVersion, updateChanges } from '~/data/updates'
 import { users } from '~/data/users'
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -23,7 +22,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 		{ title: `${hero.name_ru} — WikiLock` },
 		{
 			name: 'description',
-			content: `${hero.name_ru} (${hero.name_en}): способности, история изменений и сборки. Демо-данные.`,
+			content: `${hero.name_ru} (${hero.name_en}): способности, история и сборки.`,
 		},
 	]
 }
@@ -36,17 +35,11 @@ const tabs: { id: Tab; label: string }[] = [
 	{ id: 'builds', label: 'Сборки' },
 ]
 
-const latestVersion = gameVersions.reduce((a, b) =>
-	b.released_at > a.released_at ? b : a,
-)
-
 export default function HeroPage({ loaderData }: Route.ComponentProps) {
 	const { hero } = loaderData
 	const [tab, setTab] = useState<Tab>('abilities')
 	const [newText, setNewText] = useState('')
 	const [submitted, setSubmitted] = useState(false)
-
-	const version = getVersion(hero.game_version_id)
 
 	const heroAbilities = abilities
 		.filter(a => a.hero_id === hero.id)
@@ -68,29 +61,25 @@ export default function HeroPage({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<div className='page space-y-8 py-10'>
-			<header className='space-y-3'>
-				<p className='text-sm text-ember-300'>Демо-данные</p>
-				<div className='flex flex-wrap items-baseline gap-x-4 gap-y-1'>
-					<h1 className='font-display text-3xl text-bone-100'>
-						{hero.name_ru}
-					</h1>
-					<span className='text-bone-500'>{hero.name_en}</span>
+			<header className='hero-spotlight'>
+				<div className='hero-spotlight-art'>
+					<img src={heroRender(hero.slug)} alt={`Игровой рендер: ${hero.name_ru}`} />
 				</div>
-				<div className='flex flex-wrap items-center gap-3'>
-					<span className='rounded-chip border border-line px-3 py-1 text-sm text-bone-300'>
-						{hero.role}
-					</span>
-					<span className='text-sm text-bone-300'>Здоровье: {hero.health}</span>
-					{version && (
-						<VersionBadge
-							version={version}
-							verifiedAt={hero.verified_at}
-							isOutdated={version.id !== latestVersion.id}
-						/>
-					)}
+				<div className='hero-spotlight-content'>
+					<p className='hero-spotlight-eyebrow'>Герои Deadlock</p>
+					<div>
+						<h1 className='hero-spotlight-name'>{hero.name_ru}</h1>
+						<p className='hero-spotlight-original'>{hero.name_en}</p>
+					</div>
+					<div className='hero-spotlight-meta'>
+						<span className='hero-spotlight-role'>{hero.role}</span>
+						<span className='hero-spotlight-health'><span aria-hidden='true'>✦</span> Здоровье <strong>{hero.health}</strong></span>
+					</div>
+					<p className='hero-spotlight-description'>{hero.description}</p>
 				</div>
-				<p className='max-w-2xl text-bone-300'>{hero.description}</p>
 			</header>
+
+			{hero.lore && <section className='space-y-3 rounded-panel border border-line bg-coal-900 p-5'><h2 className='font-display text-xl text-bone-100'>История</h2><p className='whitespace-pre-line text-bone-300'>{hero.lore}</p></section>}
 
 			<section>
 				<div
@@ -130,13 +119,15 @@ export default function HeroPage({ loaderData }: Route.ComponentProps) {
 						) : (
 							<ol className='space-y-3'>
 								{heroAbilities.map(a => (
-									<li key={a.id} className='flex gap-4'>
+									<li key={a.id} className='flex items-center gap-4'>
+										<img src={abilityImage(hero.slug, a.slot)} alt='' loading='lazy' className='size-14 shrink-0 rounded-card border border-line bg-coal-800 object-contain p-1' />
 										<span className='flex size-8 shrink-0 items-center justify-center rounded-chip border border-line font-display text-sm text-ember-300'>
 											{a.slot}
 										</span>
 										<div>
 											<p className='text-bone-100'>{a.name_ru}</p>
-											<p className='text-sm text-bone-500'>
+											<p className='text-sm text-bone-500'>{a.name_en}</p>
+											<p className='whitespace-pre-line text-sm text-bone-500'>
 												{a.description ?? 'Описание не добавлено.'}
 											</p>
 										</div>

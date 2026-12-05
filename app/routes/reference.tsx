@@ -1,4 +1,3 @@
-﻿// app/routes/reference.tsx
 import { useState } from 'react'
 import type { Route } from './+types/reference'
 import { glossaryTerms } from '~/data/glossary'

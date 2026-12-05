@@ -1,4 +1,3 @@
-// app/components/Header.tsx
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 

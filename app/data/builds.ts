@@ -1,6 +1,4 @@
 import type { Build, BuildItem, BuildReview } from '~/types'
-
-// В seed.sql created_at = datetime('now') по умолчанию; здесь фиксированная заглушка.
 const DEMO_CREATED_AT = '2026-11-01 00:00:00'
 
 export const builds: Build[] = [
@@ -110,14 +108,14 @@ export const buildReviews: BuildReview[] = [
 	},
 ]
 
-/** Предметы сборки в порядке покупки. */
+
 export function buildItemsOf(buildId: number): BuildItem[] {
 	return buildItems
 		.filter(bi => bi.build_id === buildId)
 		.sort((a, b) => a.position - b.position)
 }
 
-/** Средняя оценка сборки (округление до 2 знаков, как в SQL ROUND) или null, если отзывов нет. */
+
 export function averageRating(buildId: number): number | null {
 	const reviews = buildReviews.filter(r => r.build_id === buildId)
 	if (reviews.length === 0) return null

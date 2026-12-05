@@ -1,4 +1,3 @@
-﻿// app/routes/updates.tsx
 import type { Route } from './+types/updates'
 import { ChangeRow } from '~/components/ChangeRow'
 import { heroes } from '~/data/heroes'

@@ -1,5 +1,5 @@
-// app/components/BuildCard.tsx
 import { Link } from 'react-router'
+import { heroImage } from '~/assets'
 
 import { VersionBadge } from '~/components/VersionBadge'
 import type { Build, BuildStatus, GameVersion, Hero, PublicUser } from '~/types'
@@ -65,8 +65,9 @@ export function BuildCard({
 			<div className='flex flex-wrap items-center gap-x-4 gap-y-2 text-sm'>
 				<Link
 					to={`/heroes/${hero.slug}`}
-					className='font-medium text-ember-400 underline-offset-4 hover:underline'
+					className='inline-flex items-center gap-2 font-medium text-ember-400 underline-offset-4 hover:underline'
 				>
+					<img src={heroImage(hero.slug)} alt='' loading='lazy' className='size-9 rounded-chip object-cover object-top' />
 					{hero.name_ru}
 				</Link>
 				<span className='flex items-center gap-2 text-bone-300'>
