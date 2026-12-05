@@ -63,7 +63,13 @@ export default function HeroPage({ loaderData }: Route.ComponentProps) {
 		<div className='page space-y-8 py-10'>
 			<header className='hero-spotlight'>
 				<div className='hero-spotlight-art'>
-					<img src={heroRender(hero.slug)} alt={`Игровой рендер: ${hero.name_ru}`} />
+					<img
+						src={heroRender(hero.slug)}
+						alt={`Игровой рендер героя ${hero.name_ru} (${hero.name_en})`}
+						width={1100}
+						height={889}
+						decoding='async'
+					/>
 				</div>
 				<div className='hero-spotlight-content'>
 					<p className='hero-spotlight-eyebrow'>Герои Deadlock</p>
@@ -120,7 +126,15 @@ export default function HeroPage({ loaderData }: Route.ComponentProps) {
 							<ol className='space-y-3'>
 								{heroAbilities.map(a => (
 									<li key={a.id} className='flex items-center gap-4'>
-										<img src={abilityImage(hero.slug, a.slot)} alt='' loading='lazy' className='size-14 shrink-0 rounded-card border border-line bg-coal-800 object-contain p-1' />
+										<img
+											src={abilityImage(hero.slug, a.slot)}
+											alt={`Способность ${a.slot}: ${a.name_ru}`}
+											width={56}
+											height={56}
+											loading='lazy'
+											decoding='async'
+											className='size-14 shrink-0 rounded-card border border-line bg-coal-800 object-contain p-1'
+										/>
 										<span className='flex size-8 shrink-0 items-center justify-center rounded-chip border border-line font-display text-sm text-ember-300'>
 											{a.slot}
 										</span>

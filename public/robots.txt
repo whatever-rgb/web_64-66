@@ -1,0 +1,11 @@
+# WikiLock: правила для поисковых роботов
+User-agent: *
+Allow: /
+
+# служебные и приватные разделы не нужны в поисковой выдаче
+Disallow: /login
+Disallow: /signup
+Disallow: /cabinet
+
+# карта сайта
+Sitemap: https://wikilock.ru/sitemap.xml

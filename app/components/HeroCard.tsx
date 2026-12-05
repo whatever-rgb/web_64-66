@@ -17,14 +17,17 @@ export function HeroCard({ hero }: Props) {
 		>
 			<img
 				src={heroImage(hero.slug)}
-				alt=''
+				alt={`Портрет героя: ${hero.name_ru}`}
+				width={104}
+				height={136}
 				loading='lazy'
+				decoding='async'
 				className='h-[136px] w-[104px] shrink-0 rounded-card bg-coal-950 object-cover object-top'
 			/>
 
 			<div className='flex min-w-0 flex-1 flex-col gap-2'>
 				<div>
-					<h3 className='break-words text-base leading-snug'>{hero.name_ru}</h3>
+					<h2 className='break-words text-base leading-snug'>{hero.name_ru}</h2>
 					<p className='break-words text-sm text-bone-500'>{hero.name_en}</p>
 				</div>
 				<p>

@@ -27,12 +27,15 @@ export function ItemCard({ item }: Props) {
 			<div className='flex items-start gap-3'>
 				<img
 					src={itemImage(item.slug)}
-					alt=""
+					alt={`Иконка предмета: ${item.name_ru}`}
+					width={48}
+					height={48}
 					loading='lazy'
+					decoding='async'
 					className={`size-12 shrink-0 rounded-chip border object-contain p-1 ${c.tone}`}
 				/>
 				<div className='min-w-0 flex-1'>
-					<h3 className='text-base leading-snug'>{item.name_ru}</h3>
+					<h2 className='text-base leading-snug'>{item.name_ru}</h2>
 					<p className='text-sm text-bone-500'>{item.name_en}</p>
 				</div>
 			</div>

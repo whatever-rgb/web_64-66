@@ -12,10 +12,8 @@ import type { Edit, EditStatus } from '~/types'
 export function meta(_: Route.MetaArgs) {
 	return [
 		{ title: 'Личный кабинет — WikiLock' },
-		{
-			name: 'description',
-			content: 'Избранное, мои сборки и статусы правок. Демо-данные.',
-		},
+		// личный кабинет не должен попадать в поисковую выдачу
+		{ name: 'robots', content: 'noindex, nofollow' },
 	]
 }
 const CURRENT_USER_ID = 3

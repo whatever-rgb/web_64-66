@@ -6,10 +6,8 @@ import { Button } from '~/components/ui/Button'
 export function meta(_: Route.MetaArgs) {
 	return [
 		{ title: 'Вход — WikiLock' },
-		{
-			name: 'description',
-			content: 'Вход в WikiLock по e-mail или через Steam. Демо-страница.',
-		},
+		// форма авторизации не индексируется
+		{ name: 'robots', content: 'noindex, nofollow' },
 	]
 }
 
