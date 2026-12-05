@@ -1,14 +1,27 @@
-# Wikilock
+# WikiLock
 
-Русская википедия по Deadlock.
+Русскоязычный каталог героев и предметов Deadlock.
 
-### Docker Deployment
+## Запуск
 
-To build and run using Docker:
+Нужен Node.js версии 22.22 или новее.
+
+```bash
+npm install
+```
+
+Проверка и production-сборка:
+
+```bash
+npm run dev
+npm run typecheck
+npm run build
+npm start
+```
+
+## Docker
 
 ```bash
 docker build -t wikilock .
-
-# Run the container
 docker run -p 3000:3000 wikilock
-
+```

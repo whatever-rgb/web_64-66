@@ -1,4 +1,3 @@
-﻿// app/routes/cabinet.tsx
 import { Link } from 'react-router'
 import type { Route } from './+types/cabinet'
 import { BuildCard } from '~/components/BuildCard'
@@ -19,8 +18,6 @@ export function meta(_: Route.MetaArgs) {
 		},
 	]
 }
-
-// ДЕМО: текущий пользователь — maxim_stream.
 const CURRENT_USER_ID = 3
 
 const EDIT_STATUS: Record<EditStatus, { label: string; cls: string }> = {

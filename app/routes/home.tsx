@@ -1,4 +1,3 @@
-// app/routes/home.tsx
 import { Link } from 'react-router'
 import type { Route } from './+types/home'
 import { Button } from '~/components/ui/Button'
@@ -32,8 +31,6 @@ const latestChanges = [...updateChanges]
 		return db.localeCompare(da) || b.id - a.id
 	})
 	.slice(0, 4)
-
-// Популярность = число добавлений в избранное + число опубликованных сборок.
 const popularHeroes = heroes
 	.map(hero => ({
 		hero,

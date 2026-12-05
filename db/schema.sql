@@ -28,6 +28,8 @@ CREATE TABLE heroes (
   name_en         TEXT NOT NULL UNIQUE,
   role            TEXT NOT NULL,
   description     TEXT NOT NULL,
+  lore            TEXT NOT NULL,
+  image           TEXT NOT NULL,
   health          INTEGER NOT NULL CHECK (health > 0),
   game_version_id INTEGER NOT NULL REFERENCES game_versions(id) ON DELETE RESTRICT,
   verified_at     TEXT NOT NULL
@@ -38,6 +40,8 @@ CREATE TABLE abilities (
   hero_id     INTEGER NOT NULL REFERENCES heroes(id) ON DELETE CASCADE,
   slot        INTEGER NOT NULL CHECK (slot BETWEEN 1 AND 4),
   name_ru     TEXT NOT NULL,
+  name_en     TEXT NOT NULL,
+  image       TEXT NOT NULL,
   description TEXT,
   UNIQUE (hero_id, slot)
 );
@@ -48,8 +52,11 @@ CREATE TABLE items (
   name_ru         TEXT NOT NULL,
   name_en         TEXT NOT NULL UNIQUE,
   category        TEXT NOT NULL CHECK (category IN ('weapon','vitality','spirit')),
-  cost            INTEGER NOT NULL CHECK (cost IN (800,1600,3200,6400)),
+  cost            INTEGER NOT NULL CHECK (cost IN (800,1600,3200,6400,9999)),
   description     TEXT NOT NULL,
+  tier            INTEGER NOT NULL,
+  image           TEXT NOT NULL,
+  stats_json      TEXT NOT NULL,
   game_version_id INTEGER NOT NULL REFERENCES game_versions(id) ON DELETE RESTRICT,
   verified_at     TEXT NOT NULL
 );
@@ -79,7 +86,7 @@ CREATE TABLE builds (
   author_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   title           TEXT NOT NULL,
   description     TEXT NOT NULL,
-  ability_order   TEXT NOT NULL DEFAULT '',  -- слоты через запятую, напр. '1,2,1,3'
+  ability_order   TEXT NOT NULL DEFAULT '',
   status          TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','outdated')),
   verified_at     TEXT NOT NULL,
   created_at      TEXT NOT NULL DEFAULT (datetime('now'))

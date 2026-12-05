@@ -1,4 +1,3 @@
-// app/components/Footer.tsx
 import { Link } from 'react-router'
 
 import { LogoMark } from '~/components/Header'

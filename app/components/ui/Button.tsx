@@ -1,4 +1,3 @@
-// app/components/ui/Button.tsx
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 

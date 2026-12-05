@@ -1,4 +1,3 @@
-// app/components/ChangeRow.tsx
 import { Link } from 'react-router'
 
 import type { ChangeType, Hero, Item, UpdateChange } from '~/types'

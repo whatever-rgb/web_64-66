@@ -1,4 +1,3 @@
-// app/components/VersionBadge.tsx
 import type { GameVersion } from '~/types'
 
 type Props = {

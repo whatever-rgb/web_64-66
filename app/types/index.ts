@@ -1,6 +1,6 @@
 export type Role = 'user' | 'moderator' | 'admin'
 export type ItemCategory = 'weapon' | 'vitality' | 'spirit'
-export type ItemCost = 800 | 1600 | 3200 | 6400
+export type ItemCost = 800 | 1600 | 3200 | 6400 | 9999
 export type ChangeType = 'buff' | 'nerf' | 'change' | 'new'
 export type BuildStatus = 'draft' | 'published' | 'outdated'
 export type BuildStage = 'early' | 'mid' | 'late'
@@ -34,6 +34,8 @@ export interface Hero {
 	name_en: string
 	role: string
 	description: string
+	lore: string
+	image: string
 	health: number
 	game_version_id: number
 	verified_at: string
@@ -44,7 +46,9 @@ export interface Ability {
 	hero_id: number
 	slot: 1 | 2 | 3 | 4
 	name_ru: string
+	name_en: string
 	description: string | null
+	image: string
 }
 
 export interface Item {
@@ -54,6 +58,9 @@ export interface Item {
 	name_en: string
 	category: ItemCategory
 	cost: ItemCost
+	tier: number
+	image: string
+	stats: string[]
 	description: string
 	game_version_id: number
 	verified_at: string
