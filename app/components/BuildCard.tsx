@@ -52,7 +52,7 @@ export function BuildCard({
 	return (
 		<article className='flex flex-col gap-3 rounded-card border border-line bg-coal-800 p-4'>
 			<div className='flex items-start justify-between gap-3'>
-				<h3 className='text-base leading-snug'>{build.title}</h3>
+				<h2 className='text-base leading-snug'>{build.title}</h2>
 				{chip && (
 					<span
 						className={`shrink-0 rounded-chip border px-2 py-0.5 text-xs font-medium ${chip.cls}`}
@@ -67,7 +67,15 @@ export function BuildCard({
 					to={`/heroes/${hero.slug}`}
 					className='inline-flex items-center gap-2 font-medium text-ember-400 underline-offset-4 hover:underline'
 				>
-					<img src={heroImage(hero.slug)} alt='' loading='lazy' className='size-9 rounded-chip object-cover object-top' />
+					<img
+						src={heroImage(hero.slug)}
+						alt={`Герой сборки: ${hero.name_ru}`}
+						width={36}
+						height={36}
+						loading='lazy'
+						decoding='async'
+						className='size-9 rounded-chip object-cover object-top'
+					/>
 					{hero.name_ru}
 				</Link>
 				<span className='flex items-center gap-2 text-bone-300'>
